@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Caveat';
+  src: url('/fonts/Caveat-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/Nunito-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/Nunito-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-hand: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+  --font-ui: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --color-paper: #f3e6c8;
+  --color-paper-2: #e9d7ad;
+  --color-paper-edge: #d9c08a;
+  --color-ink: #3b2a1e;
+  --color-ink-soft: #6b5240;
+  --color-marker: #c63a2b;
+  --color-blue: #2c4f8f;
+  --color-cheese: #f2b43a;
+  --color-desk: #2a211b;
+}
+
+:root {
+  color-scheme: light;
+  --desk: #e7dcc4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --desk: #2a211b;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--desk);
+  font-family: var(--font-ui);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.paper {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.35), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgb(150 110 50 / 0.16), transparent 45%),
+    radial-gradient(circle at 70% 20%, rgb(150 110 50 / 0.08), transparent 30%);
+  box-shadow:
+    inset 0 0 40px rgb(140 100 40 / 0.28),
+    0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+.btn {
+  font-family: var(--font-ui);
+  font-weight: 900;
+  border-radius: 14px;
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 0 3px 0 var(--color-ink);
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.stamp {
+  font-family: var(--font-ui);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border: 4px solid currentColor;
+  border-radius: 10px;
+  padding: 2px 14px;
+  text-transform: uppercase;
+  mix-blend-mode: multiply;
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.6) rotate(-14deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(-8deg);
+    opacity: 1;
+  }
+}
+.pop-in {
+  animation: pop-in 260ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.rise {
+  animation: rise 280ms ease-out both;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+.note {
+  animation:
+    rise 240ms ease-out both,
+    wobble 3s ease-in-out 240ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-in,
+  .rise,
+  .note {
+    animation: none;
+  }
+}
